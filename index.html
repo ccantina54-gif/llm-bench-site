@@ -126,17 +126,55 @@ header{background:#060805;backdrop-filter:none}
 .controls button{width:38px;height:38px;font-size:19px}
 .controls button:hover,.action:hover{background:#345218;color:#eaffbe}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:20px}.sink-stage{min-height:210px;padding-bottom:48px}.hero h1{font-size:clamp(45px,11vw,80px)}.qrbox{padding:12px}}
+:root{--accent:#bff646;--fg:#eff2e7;--muted:#a3a89a;--line:#34392c;--bg:#090b08}
+body{background:var(--bg);font:16px/1.5 Arial,sans-serif}
+nav,main,footer{max-width:1460px;padding-inline:5vw}
+header{background:#0b0e09;border-bottom:1px solid var(--line)}
+nav{padding-block:14px;font-size:14px}nav strong{font:bold 16px Arial;color:var(--fg)}em{color:var(--accent);font-size:23px}
+nav div a{color:var(--muted);padding:9px}nav div a[aria-current]{background:#171a12;color:var(--accent);border-radius:7px}
+#share,.catalog button{background:none;color:var(--fg);border:0;font-weight:bold;cursor:pointer}
+#feedback{position:absolute;right:5%;top:100%;background:#151812}
+.crumb,.catalog{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+small{font:600 11px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.crumb small,.hero>div:first-child small,.catalog i{color:var(--accent)}
+.hero{border:0;box-shadow:none;background:none;grid-template-columns:46% 54%;margin:0;padding:40px 0;gap:0}
+.hero:before{display:none}.hero h1{margin:17px 0 12px;width:min(92%,480px);color:var(--fg);font-size:0}.hero svg{display:block;width:100%}
+.hero p{max-width:345px;color:var(--muted);margin:0;font-size:17px}
+.button{background:var(--accent);color:#101703;border:0;border-radius:8px;box-shadow:none;font:bold 14px Arial;padding:16px 21px;margin:20px 0 12px}
+.hero .authors{font-size:13px;max-width:440px}
+.atlas{min-width:0}.sink-stage{margin:10px 0;min-height:0;padding:12px 0 45px}
+.sink-stage:not(.glass){background:radial-gradient(ellipse,#19230966,transparent 68%);border:1px solid #252b1c;box-shadow:none;backdrop-filter:none;border-radius:2px}
+.sink-stage:not(.glass) button{box-shadow:none;backdrop-filter:none;border:1px solid var(--line);border-radius:7px;background:#10130d}
+.controls span{color:var(--muted)}.orb canvas{display:block}
+.catalog{border-top:1px solid var(--line);padding:24px 0;gap:8px}
+.catalog button{width:26%;border-left:1px solid var(--line);font-size:18px;padding:12px;text-align:left}
+.catalog button[aria-pressed=true],.catalog button:hover{color:var(--accent);background:#13180d}
+.catalog i{font:24px Arial;margin:0 12px}
+.descent section{border-bottom:1px solid var(--line)}
+.descent h2{color:var(--fg);font:bold clamp(28px,4vw,54px)/1.1 Arial;letter-spacing:-.04em}
+.shots figure,.columns article,#defense,.qrbox,.flow b{border:1px solid var(--line);background:#11140e;border-radius:10px;overflow:hidden;box-shadow:none}
+footer{padding-block:28px;color:var(--fg)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:24px;padding:26px 0}.hero h1{max-width:320px}.catalog small{display:none}.catalog button{width:33%;font-size:14px;padding:7px 0;text-align:center}.catalog i{display:block}.crumb{font-size:11px}.crumb small{font-size:9px}nav{flex-wrap:wrap}nav div{order:3;display:flex;width:100%;justify-content:space-between}nav div a{padding:5px 2px;font-size:12px}.hero p{font-size:15px}.hero .authors{font-size:13px}}
+.hero h1{max-width:480px}nav em{margin-right:8px}.hero .authors{max-width:310px;text-wrap:balance}
+@media(max-width:850px){nav{display:grid;grid-template-columns:1fr auto;gap:8px}nav div{grid-column:1/-1}.hero h1{max-width:320px}#share{grid-column:2;grid-row:1}}
 </style></head><body>
-<header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
-<main id="start">
-<section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Две локальные модели. Одно приложение для измерения скорости, задержки и нагрузки.</p><a class="button" href="#stand">К демонстрации ↓</a><div class="toolbar"><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div></div>
-<div class="sink-stage"><div class="sink-rings"></div><div class="orb"><canvas tabindex="0" width="1100" height="550" aria-label="Чёрная дыра — вращайте перетаскиванием или стрелками"></canvas></div><div class="controls"><span>Тяни влево / вправо</span><button aria-label="Уменьшить">−</button><button aria-label="Увеличить">+</button><button aria-label="Сбросить вид">↺</button></div></div></section>
+<header><nav><a href="#start"><strong><em>▰</em> LLM BENCH</strong></a><div><a href="#start">Обзор</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#team">Команда</a></div><button id="share">Поделиться ↗</button><span id="feedback" role="status"></span></nav><div id="progress"></div></header>
+<main id="start"><div class="crumb">Исследование　 /　 Локальные модели <small>●　Ollama</small></div>
+<section class="hero"><div><small>━━　Лаборатория моделей</small>
+<h1 aria-label="LLM BENCH"><svg viewBox="0 0 480 190" fill="currentColor" aria-hidden="true">
+<path d="M0 0H22V65H69V85H0ZM79 0H101V65H148V85H79ZM158 85V0H182L207 39L232 0H256V85H234V34L207 72L180 34V85Z"/>
+<path fill-rule="evenodd" d="M0 102H57L70 115V137L62 145L70 153V174L57 187H0ZM21 120V136H46L50 132V124L46 120ZM21 152V169H46L50 165V156L46 152Z"/>
+<path d="M82 102H149V120H103V135H145V153H103V169H149V187H82ZM162 187V102H182L222 152V102H243V187H223L183 137V187ZM256 116L270 102H320L334 116V133H313V126L308 121H282L277 126V163L282 168H308L313 163V156H334V173L320 187H270L256 173ZM348 102H369V134H409V102H430V187H409V154H369V187H348Z"/><path fill="#bff646" d="M446 167H466V187H446Z"/></svg></h1>
+<p>Один вопрос для двух моделей. Сравниваем ответы, скорость и нагрузку на компьютер.</p>
+<a class="button" href="#stand">Открыть стенд　 →</a><p class="authors">Презентацию подготовили Рыжков Богдан и Лобанов Антон</p></div>
+<div class="atlas"><small id="fig">FIG. 01　 /　 Планета</small><div class="sink-stage"><div class="sink-rings"></div><div class="orb"><canvas tabindex="0" width="1100" height="550" aria-label="Сцена — вращайте перетаскиванием или стрелками"></canvas></div><div class="controls"><span>Тяни влево / вправо</span><button aria-label="Уменьшить">−</button><button aria-label="Увеличить">+</button><button aria-label="Сбросить вид">↺</button></div></div><small id="legend">✳　Автономное вращение</small></div></section>
+<div class="catalog"><small>Атлас сцен</small><button aria-pressed="true"><i>◉</i> Планета</button><button aria-pressed="false"><i>♄</i> Горизонт</button><button aria-pressed="false"><i>∿</i> Потоки</button></div>
 <div class="descent" id="descent"><div class="descent-track" aria-hidden="true"></div><section id="process"><h2>Как проходит замер</h2><div class="flow"><b>Запрос</b><i>→</i><b>Ollama</b><i>→</i><b>Замеры</b></div><p class="lead">Отправляем один вопрос в Qwen4 35B и Qwen3 Coder Next. LLM Bench фиксирует время до первого токена, скорость ответа и нагрузку на компьютер.</p></section>
 <section id="stand"><h2>LLM Bench в работе</h2><div class="shots"><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-chat.webp" width="1280" height="850" loading="lazy" alt="Локальный чат и статистика запроса"></button><figcaption>Локальный чат</figcaption><div class="focuses"><button>Ввод вопроса</button><button>Причина завершения</button><button>Нагрузка</button></div></figure><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-tasks.webp" width="1280" height="850" loading="lazy" alt="Банк заданий для испытаний"></button><figcaption>Банк заданий для испытаний</figcaption></figure></div><a class="button" href="https://github.com/ccantina54-gif/LLM-Bench/releases/tag/v1.0.0">Сборка Windows · для участников ↗</a></section>
 <section id="defense"><p class="meta">Предзащита / 02 модели</p><h2>Что покажем</h2><p class="lead">Мы установили две модели и собрали приложение для Windows. Покажем, где задать вопрос и как прочитать статистику ответа. Сравнительные тесты ещё впереди.</p><a class="button" href="#stand">К демонстрации ↑</a></section>
 <section id="next"><h2>Что дальше</h2><div class="rows"><article><div><h3>Локальные испытания</h3><p>Повторим одинаковые задания и сравним качество, скорость и нагрузку.</p></div></article><article><div><h3>Сравнение с облаком</h3><p>Купим доступ к API и добавим стоимость запросов в сравнение.</p></div></article></div></section>
 <section id="team"><h2>Команда и контакты</h2><div class="columns team"><article><h3>ccantina54-gif</h3><p>Владелец репозитория</p><a href="https://github.com/ccantina54-gif">Профиль GitHub</a></article><article><h3>egikvtumane8-ux</h3><p>Соавтор проекта</p><a href="https://github.com/egikvtumane8-ux">Профиль GitHub</a></article></div><div class="qrbox"><h3>Открыть на телефоне</h3><a href="data:image/png;base64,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" download="LLM-Bench-QR.png"><img alt="Скачать QR-код сайта LLM Bench" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaCAIAAAC5ZBI0AAAIeElEQVR4nO3dwW0jRxBAUckQ4FiYlUPbrAgwE5/kq0+DNcat6v5872oshyKljzZQNfP5+v71AXC+P6bfAMD/Q86ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIr6mLvz486+PluffvxZ9Gute+dqd6+757fe+oz09l/3mXHM6AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIsa2AvacKt5zevvE6975BtdN2N+Z7L/+r+t2Bvwt/D6nMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIGLTrYCpKfmpu+PfmTi/NjXLfsfU7P66665z4t/COk5nQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAxJFbAT1TTwNYt41w57rXpnYkru25X/FunM6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIWwFb2PNO81PPGdhzwn7Pd8W/OZ0BEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERR24F9Caw95w4X3fv/BOfJLCnE9/zOk5nQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAxKZbAXdmu0+07q787/Zvr534nt/tb+EOpzMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyDi8/XtXuM/YWpqfN295E/8iaYm7N3R/2c4nQERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFjWwHr7ss+ZWr+fk/rvsET9xzuXHfKc9nPu47TGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZEBF8VsC6Ges958L3nN4+cevjzruaeoLB1PbFY2iD4prTGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZEPH1caB1E+dT//bE++6fOLt/bc/vd+o9P7ac+7/mdAZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkSMbQVMzZSfOBc+NZ/dm/tfd909n37wWHbdPXcGnM6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoCIsa2AE2fZ95yEXmdqV+HdtiCu7bkFsSenMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIGJsK+COdXfl7+0MTN3hfuo7uvPz9p4F8Thwsv8OpzMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBi062AE+f+93zlddedmlY/8RkFe+5XPLb8K7vD6QyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIgY2wro3cP++pX3nDhfp/f97und5v6vOZ0BEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERn6/v82Z/p+x5Z/2pjYKpefQ9P413m+x/LPsW7nA6AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIo58VsDUdddNb/fu2X/Hns8K2HMb4cSNgnWczoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgIgjnxWwbtL9xLnwa1Nz/+/2SfaeQvC0FQAwxf9sAhFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAxNizAq7teZf6d5uxntooOPGT3POZDI8tn7qwjtMZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQMbYVcOLM8Z531j/xPU/dd3/P35wTn+ewJ6czIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgYtNnBUxNb6+bVj9xxvra1Nz/1Cuv20Y4cYPiseXvs9MZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQ8fn6Pu/u6etMzTq/2897bc85+DvXnfp+e09duOZ0BkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRNgKiN+1fc/3POXEe+fved09OZ0BEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERR24FTN2Xfc/5+2t7fhrvdmf9Kc8tP8l1nM6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoCIsa2Ad2Pu/2fuf79uN2PPPYep9/zYcq/D6QyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIj4mrrwiXdev3Y9CT31JIF1n/PUXPjUxHnvkzzxXV1zOgMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLGtgKu7TlzPDWdv+7O+nvOlE9tUEyZepJAj9MZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQselWwNSs89Q2wp3rrtsZuPPK6yb772wUTL3nPafzn0Pf0TpOZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQMSRWwE9U3sO62bZ120jrLvunVfecxvhjj03Ga45nQERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARG2Araw7n7/e97T/drU8w2m5v5P/Hn35HQGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEHLkVcOK88p33PHUv+akp+annG/S+3+eybYQ9OZ0BEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERm24F9OaVp+4Hv+7f3jF13an9ihO3ER4HPknA6QyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIj4fH3vON0L8F85nQERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBnw0fAPqZbnKwjttfoAAAAASUVORK5CYII="></a></div></section>
-</div></main><footer>LLM Bench · ход учебного проекта</footer><dialog aria-labelledby="caption"><div class="bar"><strong id="caption"></strong><button id="closeView">Закрыть ×</button></div><div class="crop"><img alt=""></div></dialog><script>
+</div></main><footer>Презентацию подготовили Рыжков Богдан и Лобанов Антон</footer><dialog aria-labelledby="caption"><div class="bar"><strong id="caption"></strong><button id="closeView">Закрыть ×</button></div><div class="crop"><img alt=""></div></dialog><script>
 const feedback=document.querySelector('#feedback');
 document.querySelector('#share').addEventListener('click',async()=>{
   try{
@@ -169,7 +207,7 @@ const chapters=Array.from(descent.querySelectorAll('section'));
 function updateDescent(){
   if(!reducedMotion.matches){
     const heroBox=hero.getBoundingClientRect();
-    const fall=Math.min(1,Math.max(0,(scrollY-hero.offsetTop*.22)/(heroBox.height*.52)));
+    const fall=Math.min(1,Math.max(0,(document.querySelector('header').offsetHeight-sphere.parentElement.getBoundingClientRect().top)/(sphere.parentElement.clientHeight*.85)));
     descent.style.setProperty('--fall',Math.max(fall,Math.min(1,(innerHeight-descent.getBoundingClientRect().top)/(innerHeight*.42))));sphere.parentElement.style.setProperty('--pit',Math.min(1,fall*2));
     const distance=sphere.parentElement.clientHeight*.37;
     sphere.style.transform='translate3d(0,'+(distance*fall**1.25)+'px,0) scale('+(1-.94*fall)+')';
@@ -244,6 +282,44 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
 
 {
  const canvas=sphere.querySelector('canvas'),ctx=canvas.getContext('2d');
+ let scene=0;
+const planet=document.createElement('canvas');planet.width=planet.height=460;
+const pc=planet.getContext('2d'),img=pc.createImageData(460,460);
+for(let j=0;j<460;j++)for(let i=0;i<460;i++){
+ const u=i/230-1,v=j/230-1,h=1-u*u-v*v;
+ if(h<0)continue;
+ const w=Math.sqrt(h),l=Math.atan2(u,w),a=v+.33*u+.16*w+.013*Math.sin(l*8+v*15)+.007*Math.sin(l*17+v*36);
+ const band=.86+.12*Math.sin(a*44+Math.sin(a*18)*3)+.043*Math.sin(a*196+l*4)+.04*Math.sin(a*380)+Math.random()*.06;
+ const b=Math.pow(Math.max(0,.27*w-.83*u-.49*v),.55)*band;
+ img.data.set([8+216*b,15+236*b,10+87*b,255],(j*460+i)*4)
+}
+pc.putImageData(img,0,0);
+function visual(t){
+ const c=ctx;c.translate(550,275);
+ if(scene===0){
+ const orbit=(front,angle,r,h)=>{
+ c.save();c.rotate(angle);c.beginPath();c.ellipse(0,0,r,h,0,front?0:Math.PI,front?Math.PI:Math.PI*2);c.strokeStyle=front?'#e7ff97cc':'#a8b96777';c.lineWidth=1.5;if(angle>0)c.setLineDash([2,8]);c.stroke();
+ const p=t*.00031+2.6;
+ if(angle<0&&front===(Math.sin(p)>0)){c.shadowColor='#ddff70';c.shadowBlur=14;c.fillStyle='#edffab';c.beginPath();c.arc(r*Math.cos(p),h*Math.sin(p),5,0,7);c.fill()}c.restore()};
+ orbit(false,-.35,410,84);orbit(false,.4,320,77);
+ c.save();c.rotate(.06*Math.sin(t*.00023));c.drawImage(planet,-230,-230);c.restore();
+ orbit(true,-.35,410,84);orbit(true,.4,320,77);
+ const x=185*Math.sin(t*.00027-.7),y=-114+32*Math.sin(t*.00054);
+ const g=c.createRadialGradient(x-6,y-6,1,x,y,15);g.addColorStop(0,'#eaffa0');g.addColorStop(1,'#10180d');c.fillStyle=g;c.beginPath();c.arc(x,y,15,0,7);c.fill()
+ }else{
+ c.globalCompositeOperation='lighter';
+ for(let j=0;j<42;j++){
+ c.beginPath();const k=j/42;
+ for(let i=0;i<=320;i++){
+ const a=i*Math.PI/160,p=t*.00034+k*.88,r=290+125*Math.cos(3*a+p);
+ c.lineTo(r*Math.cos(2*a+p*.34),r*.45*Math.sin(2*a+p*.34)+74*Math.sin(3*a+p))
+ }
+ c.strokeStyle=j%7?'#92df6124':'#d7ff9670';c.lineWidth=j%7?1.5:2;c.stroke()
+ }
+ }
+}
+
+
  const stage=sphere.parentElement,tau=Math.PI*2;
  let seed=43;
  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -287,8 +363,12 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
  if(pitch!==tilt){tilt=pitch;seed=77;paint(tilt)}
  ctx.clearRect(0,0,1100,550);
  ctx.fillStyle='#daff9a';
- for(const [a,b,r] of stars){ctx.globalAlpha=r*.27*Math.min(1,a/90,(1100-a)/90,b/70,(550-b)/70);ctx.fillRect(a+Math.sin(x)*r*8,b+y*r*8,r,r)}
- ctx.save();ctx.globalAlpha=1;const angle=x-.11;
+ for(const [a,b,r] of stars){ctx.globalAlpha=r*.27*Math.min(1,a/90,(1100-a)/90,b/70,(550-b)/70);if(scene!==0)ctx.fillRect(a+Math.sin(x)*r*8,b+y*r*8,r,r)}
+ ctx.save();ctx.globalAlpha=1;if(scene!==1){
+ ctx.translate(550,275);ctx.rotate(x);ctx.scale(z,z);ctx.translate(-550,-275);
+ visual(reducedMotion.matches?0:t);ctx.restore();return
+ }
+ const angle=x-.11;
  const size=z*Math.min(1,270/Math.hypot(490*Math.sin(angle),490*tilt*Math.cos(angle)));
  ctx.translate(550,275);ctx.rotate(angle);ctx.scale(size,size);ctx.drawImage(disk,-550,-275);
  ctx.globalCompositeOperation='lighter';
@@ -321,6 +401,14 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
  redraw()
  };
  stage.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{zoom=i===2?1:Math.max(.7,Math.min(1.33,zoom+(i?.11:-.11)));if(i===2){x%=tau;tx=ty=0}redraw()});
+ document.querySelectorAll('.catalog button').forEach((btn,i)=>btn.onclick=()=>{
+ if(stage.getBoundingClientRect().top<document.querySelector('header').offsetHeight)stage.scrollIntoView({block:'center'});
+ scene=i; tx=x=0;z=zoom=1;
+ document.querySelectorAll('.catalog button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.querySelector('#fig').textContent='FIG. 0'+(i+1)+'　 /　 '+['Планета','Горизонт','Потоки'][i];
+ document.querySelector('#legend').textContent=['✳　Автономное вращение','✳　Аккреционный диск','✳　Световые нити'][i];
+ stage.classList.toggle('glass',i===1);redraw();
+ });
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(stage);
  document.addEventListener('visibilitychange',redraw);reducedMotion.addEventListener('change',redraw);redraw();
 
