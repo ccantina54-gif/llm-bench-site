@@ -36,11 +36,26 @@ nav strong{font-family:ui-monospace,monospace;text-transform:uppercase}
 #defense{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:1px solid var(--line)}
 #progress{background:var(--accent)}.button{border-radius:100px}.diagram span,[data-theme=light] .diagram span{color:var(--muted)}[data-theme=light] .diagram .meta{color:var(--accent)}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.diagram .orb{width:148px;margin-inline:0}.hero h1,[data-theme=light] .hero h1{font-size:clamp(46px,13vw,90px)}}
+
+header{position:sticky;top:0;z-index:10}
+.diagram .orb{perspective:630px}
+.orb .orb-spin{position:absolute;inset:0;display:block;transform-style:preserve-3d;animation:orb-turn 18s linear infinite}
+.orb-spin i,.orb-spin i:nth-child(n){inset:1%;border:1px solid #d5f8ba85;transform:rotateY(var(--meridian))}
+.orb-spin i:nth-child(1){--meridian:0deg}
+.orb-spin i:nth-child(2){--meridian:45deg}
+.orb-spin i:nth-child(3){--meridian:90deg}
+.orb-spin i:nth-child(4){--meridian:135deg}
+@keyframes orb-turn{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .reveal-pending{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+ .reveal-pending.revealed,.reveal-pending:focus-within{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.orb .orb-spin{animation:none}}
 </style></head><body>
 <header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
 <main id="start">
 <section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект · предзащита во вторник</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Мы установили две модели и разработали LLM Bench — приложение для сравнения ответов, скорости генерации и нагрузки на компьютер.</p><a class="button" href="#process">Посмотреть ход работы</a><div class="toolbar"><button class="action" id="theme" type="button" aria-pressed="false">Светлая тема</button><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div></div>
-<figure class="diagram" aria-label="Схема испытательного стенда"><div class="orb" aria-hidden="true"><i></i><i></i><i></i></div><figcaption class="meta">От запроса до измерений</figcaption><div><b>Вопрос</b><span>Одинаковые условия для сравнения</span></div><div><b>Ollama</b><span>Запуск двух моделей на одном ПК</span></div><div><b>LLM Bench</b><span>Ответ, время, токены и нагрузка</span></div></figure></section>
+<figure class="diagram" aria-label="Схема испытательного стенда"><div class="orb" aria-hidden="true"><span class="orb-spin"><i></i><i></i><i></i><i></i></span></div><figcaption class="meta">От запроса до измерений</figcaption><div><b>Вопрос</b><span>Одинаковые условия для сравнения</span></div><div><b>Ollama</b><span>Запуск двух моделей на одном ПК</span></div><div><b>LLM Bench</b><span>Ответ, время, токены и нагрузка</span></div></figure></section>
 <section id="process"><h2>Ход работы</h2><div class="rows">
 <article><p class="meta">Сделано</p><div><h3>Подготовили локальный запуск</h3><p>Установили Ollama и две модели семейства Qwen. Проверили, что они доступны из приложения.</p></div></article>
 <article><p class="meta">Сделано</p><div><h3>Собрали приложение для замеров</h3><p>Добавили локальный чат, историю, параметры генерации и запись показателей CPU, GPU, RAM и VRAM. Собрали портативную версию для Windows.</p></div></article>
@@ -91,4 +106,18 @@ function updateNavigation(){
 addEventListener('scroll',updateNavigation,{passive:true});
 addEventListener('resize',updateNavigation);
 updateNavigation();
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  },{threshold:.08});
+  for(const block of document.querySelectorAll('.rows article,.columns article,#defense')){
+    if(block.getBoundingClientRect().top<innerHeight)continue;
+    block.classList.add('reveal-pending');
+    observer.observe(block);
+  }
+}
 </script></body></html>
