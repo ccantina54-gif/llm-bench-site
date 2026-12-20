@@ -157,18 +157,23 @@ footer{padding-block:28px;color:var(--fg)}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:24px;padding:26px 0}.hero h1{max-width:320px}.catalog small{display:none}.catalog button{width:33%;font-size:14px;padding:7px 0;text-align:center}.catalog i{display:block}.crumb{font-size:11px}.crumb small{font-size:9px}nav{flex-wrap:wrap}nav div{order:3;display:flex;width:100%;justify-content:space-between}nav div a{padding:5px 2px;font-size:12px}.hero p{font-size:15px}.hero .authors{font-size:13px}}
 .hero h1{max-width:480px}nav em{margin-right:8px}.hero .authors{max-width:310px;text-wrap:balance}
 @media(max-width:850px){nav{display:grid;grid-template-columns:1fr auto;gap:8px}nav div{grid-column:1/-1}.hero h1{max-width:320px}#share{grid-column:2;grid-row:1}}
+
+body{font:17px/1.6 system-ui,sans-serif}
+.hero h1{font:950 clamp(54px,8.2vw,102px)/.98 Impact,'Arial Black',system-ui,sans-serif;max-width:8ch;color:var(--accent);margin:18px 0}
+.hero p{max-width:95%;font-size:17px}.hero .subtitle{font-size:clamp(20px,2vw,30px);color:var(--fg);font-weight:750}
+.hero .authors{font-size:13px;margin-top:12px}
+#share{color:var(--accent);border:1px solid;padding:9px 14px;box-shadow:none}
+#feedback{position:static;background:none}
+.descent h2,.button,nav strong,.catalog button{font-family:system-ui,sans-serif}
+.journey:after{content:"";display:block;height:125svh}.journey .hero{position:sticky;top:var(--pin,80px);padding-block:20px}
+.catalog small{display:none}.catalog{padding:10px 0;margin-top:10px}.catalog button{width:33%;font-size:14px;padding:8px 0;text-align:center}.catalog i{margin:0 4px}
+.sink-stage{transition:background-color .4s,box-shadow .4s}
+@media(max-width:850px){.hero h1{font-size:clamp(45px,11vw,80px)}nav{display:flex}nav div{overflow-x:auto}.hero{gap:16px}.catalog i{font-size:18px}.catalog button{font-size:13px}}
 </style></head><body>
-<header><nav><a href="#start"><strong><em>▰</em> LLM BENCH</strong></a><div><a href="#start">Обзор</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#team">Команда</a></div><button id="share">Поделиться ↗</button><span id="feedback" role="status"></span></nav><div id="progress"></div></header>
-<main id="start"><div class="crumb">Исследование　 /　 Локальные модели <small>●　Ollama</small></div>
-<section class="hero"><div><small>━━　Лаборатория моделей</small>
-<h1 aria-label="LLM BENCH"><svg viewBox="0 0 480 190" fill="currentColor" aria-hidden="true">
-<path d="M0 0H22V65H69V85H0ZM79 0H101V65H148V85H79ZM158 85V0H182L207 39L232 0H256V85H234V34L207 72L180 34V85Z"/>
-<path fill-rule="evenodd" d="M0 102H57L70 115V137L62 145L70 153V174L57 187H0ZM21 120V136H46L50 132V124L46 120ZM21 152V169H46L50 165V156L46 152Z"/>
-<path d="M82 102H149V120H103V135H145V153H103V169H149V187H82ZM162 187V102H182L222 152V102H243V187H223L183 137V187ZM256 116L270 102H320L334 116V133H313V126L308 121H282L277 126V163L282 168H308L313 163V156H334V173L320 187H270L256 173ZM348 102H369V134H409V102H430V187H409V154H369V187H348Z"/><path fill="#bff646" d="M446 167H466V187H446Z"/></svg></h1>
-<p>Один вопрос для двух моделей. Сравниваем ответы, скорость и нагрузку на компьютер.</p>
-<a class="button" href="#stand">Открыть стенд　 →</a><p class="authors">Презентацию подготовили Рыжков Богдан и Лобанов Антон</p></div>
-<div class="atlas"><small id="fig">FIG. 01　 /　 Планета</small><div class="sink-stage"><div class="sink-rings"></div><div class="orb"><canvas tabindex="0" width="1100" height="550" aria-label="Сцена — вращайте перетаскиванием или стрелками"></canvas></div><div class="controls"><span>Тяни влево / вправо</span><button aria-label="Уменьшить">−</button><button aria-label="Увеличить">+</button><button aria-label="Сбросить вид">↺</button></div></div><small id="legend">✳　Автономное вращение</small></div></section>
-<div class="catalog"><small>Атлас сцен</small><button aria-pressed="true"><i>◉</i> Планета</button><button aria-pressed="false"><i>♄</i> Горизонт</button><button aria-pressed="false"><i>∿</i> Потоки</button></div>
+<header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
+<main id="start">
+<div class="journey"><section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Две локальные модели. Одно приложение для измерения скорости, задержки и нагрузки.</p><a class="button" href="#stand">К демонстрации ↓</a><div class="toolbar"><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div><p class="authors">Презентацию подготовили Рыжков Богдан и Лобанов Антон</p></div>
+<div class="atlas"><small id="fig">FIG. 01　 /　 Планета</small><div class="sink-stage"><div class="sink-rings"></div><div class="orb"><canvas tabindex="0" width="1100" height="550" aria-label="Сцена — вращайте перетаскиванием или стрелками"></canvas></div><div class="controls"><span>Тяни влево / вправо</span><button aria-label="Уменьшить">−</button><button aria-label="Увеличить">+</button><button aria-label="Сбросить вид">↺</button></div></div><small id="legend">✳　Автономное вращение</small><div class="catalog"><small>Атлас сцен</small><button aria-pressed="true"><i>◉</i> Планета</button><button aria-pressed="false"><i>♄</i> Горизонт</button><button aria-pressed="false"><i>∿</i> Потоки</button></div></div></section></div>
 <div class="descent" id="descent"><div class="descent-track" aria-hidden="true"></div><section id="process"><h2>Как проходит замер</h2><div class="flow"><b>Запрос</b><i>→</i><b>Ollama</b><i>→</i><b>Замеры</b></div><p class="lead">Отправляем один вопрос в Qwen4 35B и Qwen3 Coder Next. LLM Bench фиксирует время до первого токена, скорость ответа и нагрузку на компьютер.</p></section>
 <section id="stand"><h2>LLM Bench в работе</h2><div class="shots"><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-chat.webp" width="1280" height="850" loading="lazy" alt="Локальный чат и статистика запроса"></button><figcaption>Локальный чат</figcaption><div class="focuses"><button>Ввод вопроса</button><button>Причина завершения</button><button>Нагрузка</button></div></figure><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-tasks.webp" width="1280" height="850" loading="lazy" alt="Банк заданий для испытаний"></button><figcaption>Банк заданий для испытаний</figcaption></figure></div><a class="button" href="https://github.com/ccantina54-gif/LLM-Bench/releases/tag/v1.0.0">Сборка Windows · для участников ↗</a></section>
 <section id="defense"><p class="meta">Предзащита / 02 модели</p><h2>Что покажем</h2><p class="lead">Мы установили две модели и собрали приложение для Windows. Покажем, где задать вопрос и как прочитать статистику ответа. Сравнительные тесты ещё впереди.</p><a class="button" href="#stand">К демонстрации ↑</a></section>
@@ -205,14 +210,7 @@ const hero=document.querySelector('.hero');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const chapters=Array.from(descent.querySelectorAll('section'));
 function updateDescent(){
-  if(!reducedMotion.matches){
-    const heroBox=hero.getBoundingClientRect();
-    const fall=Math.min(1,Math.max(0,(document.querySelector('header').offsetHeight-sphere.parentElement.getBoundingClientRect().top)/(sphere.parentElement.clientHeight*.85)));
-    descent.style.setProperty('--fall',Math.max(fall,Math.min(1,(innerHeight-descent.getBoundingClientRect().top)/(innerHeight*.42))));sphere.parentElement.style.setProperty('--pit',Math.min(1,fall*2));
-    const distance=sphere.parentElement.clientHeight*.37;
-    sphere.style.transform='translate3d(0,'+(distance*fall**1.25)+'px,0) scale('+(1-.94*fall)+')';
-    sphere.style.opacity=String(1-.8*fall**3);
-  }
+  descent.style.setProperty('--fall',Math.min(1,Math.max(0,(innerHeight-descent.getBoundingClientRect().top)/(innerHeight*.42))));
   const bounds=descent.getBoundingClientRect();
   const readingLine=innerHeight*.63;
   const depth=Math.max(0,Math.min(1,(readingLine-bounds.top)/bounds.height));
@@ -282,7 +280,9 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
 
 {
  const canvas=sphere.querySelector('canvas'),ctx=canvas.getContext('2d');
- let scene=0;
+ let scene=0,mix=0;
+const layer=document.createElement('canvas');layer.width=1100;layer.height=550;
+const lc=layer.getContext('2d');
 const planet=document.createElement('canvas');planet.width=planet.height=460;
 const pc=planet.getContext('2d'),img=pc.createImageData(460,460);
 for(let j=0;j<460;j++)for(let i=0;i<460;i++){
@@ -294,8 +294,7 @@ for(let j=0;j<460;j++)for(let i=0;i<460;i++){
  img.data.set([8+216*b,15+236*b,10+87*b,255],(j*460+i)*4)
 }
 pc.putImageData(img,0,0);
-function visual(t){
- const c=ctx;c.translate(550,275);
+function visual(t,c,scene){c.translate(550,275);
  if(scene===0){
  const orbit=(front,angle,r,h)=>{
  c.save();c.rotate(angle);c.beginPath();c.ellipse(0,0,r,h,0,front?0:Math.PI,front?Math.PI:Math.PI*2);c.strokeStyle=front?'#e7ff97cc':'#a8b96777';c.lineWidth=1.5;if(angle>0)c.setLineDash([2,8]);c.stroke();
@@ -362,11 +361,19 @@ function visual(t){
  const pitch=Math.round((.152+y)*60)/60;
  if(pitch!==tilt){tilt=pitch;seed=77;paint(tilt)}
  ctx.clearRect(0,0,1100,550);
+ const first=Math.floor(mix), alpha=mix-first;
+ for(let i=first;i<=Math.ceil(mix);i++){
+   lc.save();renderScene(lc,i,t);lc.restore();
+   ctx.globalAlpha=i===first?1-alpha:alpha;ctx.drawImage(layer,0,0)
+ }
+ }
+ function renderScene(ctx,scene,t){
+ ctx.clearRect(0,0,1100,550);
  ctx.fillStyle='#daff9a';
  for(const [a,b,r] of stars){ctx.globalAlpha=r*.27*Math.min(1,a/90,(1100-a)/90,b/70,(550-b)/70);if(scene!==0)ctx.fillRect(a+Math.sin(x)*r*8,b+y*r*8,r,r)}
  ctx.save();ctx.globalAlpha=1;if(scene!==1){
  ctx.translate(550,275);ctx.rotate(x);ctx.scale(z,z);ctx.translate(-550,-275);
- visual(reducedMotion.matches?0:t);ctx.restore();return
+ visual(reducedMotion.matches?0:t,ctx,scene);ctx.restore();return
  }
  const angle=x-.11;
  const size=z*Math.min(1,270/Math.hypot(490*Math.sin(angle),490*tilt*Math.cos(angle)));
@@ -401,13 +408,30 @@ function visual(t){
  redraw()
  };
  stage.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{zoom=i===2?1:Math.max(.7,Math.min(1.33,zoom+(i?.11:-.11)));if(i===2){x%=tau;tx=ty=0}redraw()});
- document.querySelectorAll('.catalog button').forEach((btn,i)=>btn.onclick=()=>{
- if(stage.getBoundingClientRect().top<document.querySelector('header').offsetHeight)stage.scrollIntoView({block:'center'});
- scene=i; tx=x=0;z=zoom=1;
+ const journey=hero.parentElement;
+ let pin=0,span=1;
+ function track(){
+ const p=Math.max(0,Math.min(1,(pin-journey.getBoundingClientRect().top)/span));
+ const smooth=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
+ mix=smooth((p-.08)/.32)+smooth((p-.57)/.32);
+ const i=Math.round(mix);
+ if(reducedMotion.matches)mix=i;
+ if(i===scene)return;
+ scene=i;tx=x=0;z=zoom=1;
  document.querySelectorAll('.catalog button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  document.querySelector('#fig').textContent='FIG. 0'+(i+1)+'　 /　 '+['Планета','Горизонт','Потоки'][i];
  document.querySelector('#legend').textContent=['✳　Автономное вращение','✳　Аккреционный диск','✳　Световые нити'][i];
  stage.classList.toggle('glass',i===1);redraw();
+ }
+ function measure(){
+ pin=Math.min(document.querySelector('header').offsetHeight,innerHeight-hero.offsetHeight-6);
+ span=journey.offsetHeight-hero.offsetHeight;
+ hero.style.setProperty('--pin',pin+'px');track()
+ }
+ new ResizeObserver(measure).observe(hero);
+ addEventListener('resize',measure);addEventListener('scroll',track,{passive:true});measure();
+ document.querySelectorAll('.catalog button').forEach((btn,i)=>btn.onclick=()=>{
+ scrollTo({top:scrollY+journey.getBoundingClientRect().top-pin+span*i*.49,behavior:reducedMotion.matches?'instant':'smooth'})
  });
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(stage);
  document.addEventListener('visibilitychange',redraw);reducedMotion.addEventListener('change',redraw);redraw();
