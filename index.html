@@ -104,11 +104,13 @@ dialog::backdrop{background:#000e}
 .crop{overflow:hidden;position:relative}
 .crop img{display:block;max-width:none;position:absolute}
 body:has(dialog[open]){overflow:hidden}
+ .sink-stage .orb{background:radial-gradient(circle at 38% 30%,#223810,#071002 55%,#010500 80%);box-shadow:0 0 42px #acff3329,inset 0 0 24px #aaff3340;border-color:#96eb4077}
+.orb canvas{display:block;width:100%;height:100%}
 </style></head><body>
 <header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
 <main id="start">
 <section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Две локальные модели. Одно приложение для измерения скорости, задержки и нагрузки.</p><a class="button" href="#stand">К демонстрации ↓</a><div class="toolbar"><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div></div>
-<div class="sink-stage" aria-hidden="true"><div class="sink-rings"></div><div class="orb"><span class="orb-spin"><i></i><i></i><i></i><i></i></span></div></div></section>
+<div class="sink-stage" aria-hidden="true"><div class="sink-rings"></div><div class="orb"><canvas width="600" height="600"></canvas></div></div></section>
 <div class="descent" id="descent"><div class="descent-track" aria-hidden="true"></div><section id="process"><h2>Как проходит замер</h2><div class="flow"><b>Запрос</b><i>→</i><b>Ollama</b><i>→</i><b>Замеры</b></div><p class="lead">Отправляем один вопрос в Qwen4 35B и Qwen3 Coder Next. LLM Bench фиксирует время до первого токена, скорость ответа и нагрузку на компьютер.</p></section>
 <section id="stand"><h2>LLM Bench в работе</h2><div class="shots"><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-chat.webp" width="1280" height="850" loading="lazy" alt="Локальный чат и статистика запроса"></button><figcaption>Локальный чат</figcaption><div class="focuses"><button>Ввод вопроса</button><button>Причина завершения</button><button>Нагрузка</button></div></figure><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-tasks.webp" width="1280" height="850" loading="lazy" alt="Банк заданий для испытаний"></button><figcaption>Банк заданий для испытаний</figcaption></figure></div><a class="button" href="https://github.com/ccantina54-gif/LLM-Bench/releases/tag/v1.0.0">Сборка Windows · для участников ↗</a></section>
 <section id="defense"><p class="meta">Предзащита / 02 модели</p><h2>Что покажем</h2><p class="lead">Мы установили две модели и собрали приложение для Windows. Покажем, где задать вопрос и как прочитать статистику ответа. Сравнительные тесты ещё впереди.</p><a class="button" href="#stand">К демонстрации ↑</a></section>
@@ -218,4 +220,48 @@ document.querySelectorAll('.zoom').forEach((btn,i)=>{
 document.querySelectorAll('.focuses button').forEach((btn,i)=>btn.onclick=()=>showPhoto(0,[[10,650,675,192],[691,100,302,110],[685,372,585,230]][i],btn.textContent));
 modal.querySelector('button').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
+
+{
+ const canvas=sphere.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const pts=[],tau=2*Math.PI;
+ for(let j=1;j<66;j++){
+   const v=j*Math.PI/66,n=Math.round(156*Math.sin(v));
+   for(let i=0;i<n;i++){
+     const a=tau*i/n,b=v+.17*Math.sin(3*a+4*v)*Math.sin(v);
+     pts.push([Math.cos(a)*Math.sin(b),Math.cos(b),Math.sin(a)*Math.sin(b),a,v]);
+   }
+ }
+ const colors=['#487620','#689d2a','#8dc832','#abed42','#c5ff57','#e0ff99'];
+ let last=-100,frame;
+ function render(t){
+   if(!reducedMotion.matches)frame=requestAnimationFrame(render);
+   if(t-last<32&&!reducedMotion.matches)return;
+   last=t;
+   const turn=t*.00024,co=Math.cos(turn),si=Math.sin(turn);
+   ctx.clearRect(0,0,600,600);
+   ctx.globalCompositeOperation='lighter';
+   for(const [x,y,z,a,v] of pts){
+     const u=x*co+z*si,d=z*co-x*si;
+     const X=300+293*(.866*u-.5*y),Y=300+293*(.5*u+.866*y);
+     const wave=Math.pow(.5+.5*Math.cos(a*3+v*5-turn*4),5);
+     const light=Math.max(0,.72*d-.38*u-.5*y);
+     const k=Math.min(5,Math.floor(light*3+wave*2.7+Math.abs(d)**.5));
+     ctx.fillStyle=colors[k];
+     ctx.globalAlpha=d<0?.19:.67+.32*wave;
+     const r=d<0?1.15:1.55+light+wave*1.65;
+     ctx.beginPath();ctx.arc(X,Y,r,0,tau);ctx.fill();
+     if(d>0&&wave>.87&&k>=4){
+       ctx.globalAlpha=.085;ctx.beginPath();ctx.arc(X,Y,r*2.6,0,tau);ctx.fill();
+     }
+   }
+ }
+ function resumeOrb(){
+   cancelAnimationFrame(frame);
+   if(!document.hidden&&hero.getBoundingClientRect().bottom>0)render(performance.now()+35);
+ }
+ new IntersectionObserver(resumeOrb).observe(hero);
+ document.addEventListener('visibilitychange',resumeOrb);
+ reducedMotion.addEventListener('change',resumeOrb);
+ resumeOrb();
+}
 </script></body></html>
