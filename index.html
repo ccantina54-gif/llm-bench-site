@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ход проекта LLM Bench: от локального запуска моделей до сравнительных испытаний."><title>LLM Bench — дневник проекта</title>
+<style>
+:root{color-scheme:dark;--bg:#10141c;--fg:#edf3f7;--muted:#a9b5c4;--line:#303d4e;--accent:#a5f1cf}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:7rem}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}a{color:inherit}header{position:sticky;top:0;z-index:3;background:#10141cf5;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}nav,main,footer{max-width:1160px;margin:auto;padding-inline:clamp(20px,5vw,56px)}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}nav a{text-decoration:none;white-space:nowrap}nav strong{color:var(--accent)}nav div{display:flex;gap:clamp(12px,3vw,30px);overflow:auto;font-size:15px}nav a:hover,a:focus-visible{color:var(--accent)}section{padding-block:clamp(42px,8vw,95px);border-bottom:1px solid var(--line)}.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:center}h1,h2,h3,p{margin:0}h1{font-size:clamp(43px,6.6vw,92px);letter-spacing:-.075em;line-height:1}h2{font-size:clamp(30px,5vw,51px);line-height:1.08;letter-spacing:-.045em;margin-bottom:26px}h3{font-size:21px;line-height:1.2;margin-bottom:7px}.meta{color:var(--accent);font:600 14px/1.5 ui-monospace,monospace;margin-bottom:16px}.lead{color:var(--muted);max-width:52ch;margin-top:24px}.button{display:inline-block;margin-top:26px;border-radius:6px;padding:10px 15px;background:var(--accent);color:#14261e;text-decoration:none;font-weight:700}.diagram{margin:0;background:radial-gradient(ellipse at 70% 0%,#272453,#172332 60%);padding:24px;border:1px solid var(--line);border-radius:16px}.diagram div{padding:10px 14px;border:1px solid #53667c;background:#111b2b;border-radius:8px}.diagram div+div{margin-top:13px}.diagram b{color:#b4d2ff}.diagram span{display:block;color:var(--muted);font-size:15px}.rows article{display:grid;grid-template-columns:minmax(104px,1fr) 4fr;gap:12px 24px;padding:21px 0;border-top:1px solid var(--line)}.rows article p,.columns p,footer{color:var(--muted)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.columns article{padding:22px;border:1px solid var(--line);border-radius:12px;background:#151d29}.columns article p{margin-top:12px}footer{padding-block:25px}code{overflow-wrap:anywhere;color:#b4d2ff}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:720px){.hero,.columns{grid-template-columns:1fr}.hero{gap:26px}nav{align-items:flex-start;flex-direction:column}nav div{max-width:100%}.rows article{grid-template-columns:1fr}.rows .meta{margin:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#0e1020;--fg:#faf7ff;--muted:#c0bdd4;--line:#393453;--accent:#c5ff76;--panel:#1a1730}
+body{background:radial-gradient(ellipse at 87% 1%,#52228c 0,transparent 31rem),radial-gradient(ellipse at 5% 38%,#142e4a 0,transparent 30rem),var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+nav a:hover,nav a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+nav strong{font-weight:850}h1{background:linear-gradient(115deg,#c5ff76,#71eeff 40%,#ffa6f3 86%);background-clip:text;color:transparent;padding-bottom:.1em}
+.hero{min-height:500px}.diagram{background:linear-gradient(150deg,#40296d,#16294d 65%,#263d50);box-shadow:0 24px 70px #08071866}
+.diagram div{border-left:4px solid #78eaff}.diagram div:nth-of-type(2){border-left-color:#f6a0fa}.diagram div:nth-of-type(3){border-left-color:#c5ff76}
+.columns article{background:var(--panel)}.rows article:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+#defense{background:linear-gradient(105deg,#ba70fc22,#4fedf416);padding-inline:clamp(16px,4vw,36px);border-radius:16px;margin-block:42px}
+button.action{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+#progress{position:absolute;height:3px;bottom:0;left:0;width:0;background:linear-gradient(90deg,#c5ff76,#67e8ff,#ef91ff)}
+.team a{display:inline-block;margin-top:12px;color:var(--accent)}.team p{margin:0}.team h3{overflow-wrap:anywhere}
+:root[data-theme=light]{color-scheme:light;--bg:#f8f6ff;--fg:#201633;--muted:#544a69;--line:#cbc2dd;--accent:#4924a0;--panel:#fff}
+[data-theme=light] body{background:radial-gradient(ellipse at 87% 1%,#eacaff,transparent 28rem),var(--bg)}
+[data-theme=light] h1{background-image:linear-gradient(115deg,#442497,#085c83,#982772)}
+[data-theme=light] .diagram{color:#fff}[data-theme=light] .diagram span{color:#d9d4f0}[data-theme=light] .diagram .meta{color:#c5ff76}[data-theme=light] .button{color:white}
+@media(max-width:720px){.hero{min-height:0}nav div{width:100%;padding-bottom:4px}}
+</style></head><body>
+<header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
+<main id="start">
+<section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект · предзащита во вторник</p><h1 id="title">Как работают локальные LLM</h1><p class="lead">Мы установили две модели и разработали LLM Bench — приложение для сравнения ответов, скорости генерации и нагрузки на компьютер.</p><a class="button" href="#process">Посмотреть ход работы</a><div class="toolbar"><button class="action" id="theme" type="button" aria-pressed="false">Светлая тема</button><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div></div>
+<figure class="diagram" aria-label="Схема испытательного стенда"><figcaption class="meta">От запроса до измерений</figcaption><div><b>Вопрос</b><span>Одинаковые условия для сравнения</span></div><div><b>Ollama</b><span>Запуск двух моделей на одном ПК</span></div><div><b>LLM Bench</b><span>Ответ, время, токены и нагрузка</span></div></figure></section>
+<section id="process"><h2>Ход работы</h2><div class="rows">
+<article><p class="meta">Сделано</p><div><h3>Подготовили локальный запуск</h3><p>Установили Ollama и две модели семейства Qwen. Проверили, что они доступны из приложения.</p></div></article>
+<article><p class="meta">Сделано</p><div><h3>Собрали приложение для замеров</h3><p>Добавили локальный чат, историю, параметры генерации и запись показателей CPU, GPU, RAM и VRAM. Собрали портативную версию для Windows.</p></div></article>
+<article><p class="meta">Сделано</p><div><h3>Разобрались с обрывами ответов</h3><p>По журналу выяснили, что обе модели упирались в лимит генерации. Вынесли лимит в настройки и добавили причину завершения запроса в статистику.</p></div></article></div></section>
+<section id="stand"><h2>Что на стенде</h2><div class="columns"><article><h3>Две локальные модели</h3><p><code>Qwen4-35B-A3B Rebel · Q4_K_M</code></p><p><code>Qwen3-Coder-Next Abliterated · Q4_K</code></p></article><article><h3>Что записывает LLM Bench</h3><p>Время до первого видимого фрагмента, полное время запроса, скорость генерации и число токенов. Параллельно снимает показатели нагрузки.</p></article></div><a class="button" href="https://github.com/ccantina54-gif/LLM-Bench/releases/tag/v1.0.0">Сборка Windows на GitHub</a></section>
+<section id="defense"><p class="meta">Во вторник</p><h2>Предзащита</h2><p class="lead">Презентация уже готова. На предзащите покажем две установленные модели, отправку запроса в LLM Bench и экран с замерами. Объясним, по каким показателям будем сравнивать модели.</p></section>
+<section id="next"><h2>Что дальше</h2><div class="rows">
+<article><p class="meta">В плане</p><div><h3>Провести серию испытаний</h3><p>Подготовим общий набор заданий, зафиксируем настройки и повторим замеры. Сравним качество ответов, задержку, скорость и потребление памяти.</p></div></article>
+<article><p class="meta">В плане</p><div><h3>Купить доступ к API</h3><p>Оплатим запросы к облачной модели, зададим лимит расходов и прогоним тот же набор заданий. Для облачных запросов дополнительно учтём стоимость.</p></div></article>
+<article><p class="meta">В плане</p><div><h3>Подвести итоги</h3><p>Сведём измерения в таблицу и опишем, для каких задач оправдан локальный запуск и когда стоит использовать облачную модель.</p></div></article>
+</div></section>
+<section id="team"><h2>Команда и контакты</h2><div class="columns team"><article><h3>ccantina54-gif</h3><p>Владелец репозитория</p><a href="https://github.com/ccantina54-gif">Профиль GitHub</a></article><article><h3>egikvtumane8-ux</h3><p>Соавтор проекта</p><a href="https://github.com/egikvtumane8-ux">Профиль GitHub</a></article></div></section>
+</main><footer>LLM Bench · ход учебного проекта</footer><script>
+const themeButton=document.querySelector('#theme');
+const feedback=document.querySelector('#feedback');
+function setTheme(theme){
+  const light=theme==='light';
+  document.documentElement.dataset.theme=theme;
+  themeButton.textContent=light?'Тёмная тема':'Светлая тема';
+  themeButton.setAttribute('aria-pressed',String(light));
+}
+try{setTheme(localStorage.getItem('llm-bench-theme')==='light'?'light':'dark')}catch{}
+themeButton.addEventListener('click',()=>{
+  const theme=document.documentElement.dataset.theme==='light'?'dark':'light';
+  setTheme(theme);
+  try{localStorage.setItem('llm-bench-theme',theme)}catch{}
+});
+document.querySelector('#share').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(location.origin+location.pathname);
+    feedback.textContent='Ссылка скопирована';
+  }catch{feedback.textContent='Скопируйте адрес из строки браузера'}
+});
+const links=Array.from(document.querySelectorAll('nav div a'));
+const progress=document.querySelector('#progress');
+function updateNavigation(){
+  const limit=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(limit>0?Math.min(100,Math.max(0,100*scrollY/limit)):0)+'%';
+  let active;
+  for(const link of links){
+    if(document.querySelector(link.hash).getBoundingClientRect().top<=document.querySelector('header').offsetHeight+36)active=link;
+  }
+  for(const link of links){
+    if(link===active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',updateNavigation,{passive:true});
+addEventListener('resize',updateNavigation);
+updateNavigation();
+</script></body></html>
