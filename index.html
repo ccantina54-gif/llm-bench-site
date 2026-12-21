@@ -244,7 +244,7 @@ html:has(#intro[open]){overflow:hidden}
 
   dialog.showModal();
   video.muted = true;
-  video.src = isMobile ? 'intro-mobile.mp4' : 'intro-desktop.mp4';
+  video.src = isMobile ? 'intro-mobile-sfx.mp4' : 'intro-desktop-sfx.mp4';
   playVideo();
 })();
 </script>
@@ -468,5 +468,6 @@ function visual(t,c,scene){c.translate(550,275);
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()},{rootMargin:'100px'}).observe(document.querySelector('.gallery'));
  document.addEventListener('visibilitychange',resume);reducedMotion.addEventListener('change',resume);
 }</script></body></html>
+
 
 
