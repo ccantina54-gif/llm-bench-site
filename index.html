@@ -177,7 +177,78 @@ body{font:17px/1.6 system-ui,sans-serif}
 .scene figcaption{padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:650}
 @media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gallery{grid-template-columns:1fr;gap:12px}.journey .hero{padding:20px 0}.scene figcaption{padding:7px 12px}}
+
+#intro{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#030505;color:#f5fff0;overflow:hidden}
+#intro::backdrop{background:#030505}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;background:#030505}
+.intro-actions{position:absolute;z-index:1;right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-left:12px}
+.intro-actions button{background:#10180fee;color:#e3ffa8;border:1px solid #728246;border-radius:8px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer}
+html:has(#intro[open]){overflow:hidden}
 </style></head><body>
+<dialog id="intro" aria-label="Вступительный ролик LLM Bench">
+  <video muted playsinline preload="none" aria-label="Вступительный ролик"></video>
+  <div class="intro-actions">
+    <button id="intro-play" hidden>Воспроизвести</button>
+    <button id="intro-sound" aria-pressed="false">Включить звук</button>
+    <button id="intro-skip" autofocus>Пропустить →</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('#intro');
+  if (typeof dialog.showModal !== 'function' || location.hash ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const video = dialog.querySelector('video');
+  const play = dialog.querySelector('#intro-play');
+  const sound = dialog.querySelector('#intro-sound');
+  const skip = dialog.querySelector('#intro-skip');
+  const isMobile = matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 950px)').matches;
+  let stallTimeout;
+
+  const closeIntro = () => { if (dialog.open) dialog.close(); };
+  const clearStall = () => clearTimeout(stallTimeout);
+  const allowSiteOnStall = () => {
+    clearStall();
+    stallTimeout = setTimeout(closeIntro, 9000);
+  };
+  const playVideo = () => {
+    allowSiteOnStall();
+    video.play().catch(() => {
+      if (!dialog.open) return;
+      clearStall();
+      if (video.error) closeIntro();
+      else play.hidden = false;
+    });
+  };
+
+  dialog.addEventListener('close', () => {
+    clearStall();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    document.querySelector('header a')?.focus({preventScroll:true});
+  });
+  skip.addEventListener('click', closeIntro);
+  play.addEventListener('click', playVideo);
+  sound.addEventListener('click', () => {
+    video.muted = !video.muted;
+    sound.textContent = video.muted ? 'Включить звук' : 'Выключить звук';
+    sound.setAttribute('aria-pressed', String(!video.muted));
+    if (video.paused) playVideo();
+  });
+  video.addEventListener('ended', closeIntro);
+  video.addEventListener('error', closeIntro);
+  video.addEventListener('waiting', allowSiteOnStall);
+  video.addEventListener('playing', () => { clearStall(); play.hidden = true; });
+
+  dialog.showModal();
+  video.muted = true;
+  video.src = isMobile ? 'intro-mobile.mp4' : 'intro-desktop.mp4';
+  playVideo();
+})();
+</script>
+
 <header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
 <main id="start">
 <div class="journey"><section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Космическая лаборатория для сравнения локальных моделей. Запускайте запросы и наблюдайте за скоростью, задержкой и нагрузкой.</p><a class="button" href="#stand">К демонстрации ↓</a><div class="toolbar"><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div><p class="authors">Презентацию подготовили Рыжков Богдан и Лобанов Антон</p></div>
