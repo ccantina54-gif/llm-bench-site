@@ -184,19 +184,47 @@ body{font:17px/1.6 system-ui,sans-serif}
 .intro-actions{position:absolute;z-index:1;right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-left:12px}
 .intro-actions button{background:#10180fee;color:#e3ffa8;border:1px solid #728246;border-radius:8px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer}
 #intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;background:#131c0f;color:#e3ffa8;border:1px solid #728246;border-radius:10px;padding:13px 20px;font:inherit;cursor:pointer}
-html:has(#intro[open]:not(.intro-inline)){overflow:hidden}
-#intro.intro-inline[open]{position:relative;inset:auto;height:min(70vh,620px);height:min(70svh,620px);display:block}
-#intro.intro-inline .intro-actions{bottom:12px}
-#intro.intro-inline button{font-size:14px}
-
+html:has(#intro[open]) { overflow: hidden; }
+#intro.intro-mobile {
+  height: 100vh;
+  height: 100dvh;
+  background: #080d06;
+}
+#intro.intro-mobile video {
+  object-fit: cover;
+  object-position: center;
+}
+#intro.intro-mobile .intro-actions {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 12px max(16px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #040804e8);
+  justify-content: center;
+  align-items: center;
+}
+#intro.intro-mobile button {
+  position: static;
+  transform: none;
+  padding: 10px 12px;
+  min-height: 44px;
+  font: 600 clamp(12px, 3.5vw, 15px) system-ui;
+}
+#intro.intro-mobile #intro-play { background: #bff646; color: #101505; }
+#intro.intro-mobile:has(#intro-play:not([hidden])) #intro-sound { display: none; }
+#intro.intro-mobile button:focus:not(:focus-visible) { outline: none; }
+@media (orientation: landscape) {
+  #intro.intro-mobile video { object-fit: contain; }
+}
 </style></head><body>
 <dialog id="intro" aria-label="Вступительный ролик LLM Bench">
   <video muted playsinline preload="auto" aria-label="Вступительный ролик"></video>
-  <button id="intro-play" type="button" hidden>▶ Смотреть заставку</button>
+
   <div class="intro-actions">
+    <button id="intro-play" type="button" hidden>▶ Смотреть</button>
     
     <button id="intro-sound" aria-pressed="false">Включить звук</button>
-    <button id="intro-skip" autofocus>Пропустить →</button>
+    <button id="intro-skip">Пропустить →</button>
   </div>
 </dialog>
 <script>
@@ -236,7 +264,14 @@ html:has(#intro[open]:not(.intro-inline)){overflow:hidden}
     document.querySelector('header a')?.focus({preventScroll:true});
   });
   skip.addEventListener('click', closeIntro);
-  play.addEventListener('click', playVideo);
+  play.addEventListener('click', () => {
+    if (isMobile) {
+      video.muted = false;
+      sound.textContent = 'Выключить звук';
+      sound.setAttribute('aria-pressed', 'true');
+    }
+    playVideo();
+  });
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
     sound.textContent = video.muted ? 'Включить звук' : 'Выключить звук';
@@ -248,17 +283,14 @@ html:has(#intro[open]:not(.intro-inline)){overflow:hidden}
   video.addEventListener('waiting', allowSiteOnStall);
   video.addEventListener('playing', () => { clearStall(); play.hidden = true; });
 
-  if (isMobile) {
-    dialog.classList.add('intro-inline');
-    dialog.show();
-  } else {
-    dialog.showModal();
-  }
+  if (isMobile) dialog.classList.add('intro-mobile');
+  dialog.showModal();
+  const portrait = isMobile && matchMedia('(orientation: portrait)').matches;
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
-  video.poster = isMobile ? 'intro-mobile-cover.jpg' : 'intro-desktop-cover.jpg';
-  video.src = isMobile ? 'intro-mobile-clicks.mp4' : 'intro-desktop-clicks.mp4';
+  video.poster = portrait ? 'intro-mobile-cover.jpg' : 'intro-desktop-cover.jpg';
+  video.src = portrait ? 'intro-mobile-clicks.mp4' : 'intro-desktop-clicks.mp4';
   playVideo();
 })();
 </script>
