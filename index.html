@@ -169,11 +169,19 @@ body{font:17px/1.6 system-ui,sans-serif}
 .catalog small{display:none}.catalog{padding:10px 0;margin-top:10px}.catalog button{width:33%;font-size:14px;padding:8px 0;text-align:center}.catalog i{margin:0 4px}
 .sink-stage{transition:background-color .4s,box-shadow .4s}
 @media(max-width:850px){.hero h1{font-size:clamp(45px,11vw,80px)}nav{display:flex}nav div{overflow-x:auto}.hero{gap:16px}.catalog i{font-size:18px}.catalog button{font-size:13px}}
+
+.journey:after{display:none}.journey .hero{position:relative;top:auto;grid-template-columns:1fr;padding:32px 0;gap:26px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0}
+.scene{margin:0;min-width:0;border:1px solid #34392c;border-radius:12px;overflow:hidden;background:#0d110a}
+.scene canvas{display:block;width:100%;height:auto;pointer-events:none;background:radial-gradient(ellipse,#1c280d,#080b06 70%)}
+.scene figcaption{padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:650}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr;gap:12px}.journey .hero{padding:20px 0}.scene figcaption{padding:7px 12px}}
 </style></head><body>
 <header><nav aria-label="Разделы сайта"><a href="#start"><strong>◈ LLM Bench</strong></a><div><a href="#process">Ход работы</a><a href="#stand">Стенд</a><a href="#defense">Предзащита</a><a href="#next">Дальше</a><a href="#team">Команда</a></div></nav><div id="progress" aria-hidden="true"></div></header>
 <main id="start">
 <div class="journey"><section class="hero" aria-labelledby="title"><div><p class="meta">Учебный проект</p><h1 id="title">LLM BENCH</h1><p class="subtitle">Как работают локальные LLM</p><p class="lead">Две локальные модели. Одно приложение для измерения скорости, задержки и нагрузки.</p><a class="button" href="#stand">К демонстрации ↓</a><div class="toolbar"><button class="action" id="share" type="button">Скопировать ссылку</button><span id="feedback" role="status"></span></div><p class="authors">Презентацию подготовили Рыжков Богдан и Лобанов Антон</p></div>
-<div class="atlas"><small id="fig">FIG. 01　 /　 Планета</small><div class="sink-stage"><div class="sink-rings"></div><div class="orb"><canvas tabindex="0" width="1100" height="550" aria-label="Сцена — вращайте перетаскиванием или стрелками"></canvas></div><div class="controls"><span>Тяни влево / вправо</span><button aria-label="Уменьшить">−</button><button aria-label="Увеличить">+</button><button aria-label="Сбросить вид">↺</button></div></div><small id="legend">✳　Автономное вращение</small><div class="catalog"><small>Атлас сцен</small><button aria-pressed="true"><i>◉</i> Планета</button><button aria-pressed="false"><i>♄</i> Горизонт</button><button aria-pressed="false"><i>∿</i> Потоки</button></div></div></section></div>
+<div class="gallery"><figure class="scene"><canvas width="660" height="330" data-scene="0" aria-label="Планета"></canvas><figcaption><small>FIG. 01</small> Планета</figcaption></figure><figure class="scene"><canvas width="660" height="330" data-scene="1" aria-label="Горизонт"></canvas><figcaption><small>FIG. 02</small> Горизонт</figcaption></figure><figure class="scene"><canvas width="660" height="330" data-scene="2" aria-label="Потоки"></canvas><figcaption><small>FIG. 03</small> Потоки</figcaption></figure></div></section></div>
 <div class="descent" id="descent"><div class="descent-track" aria-hidden="true"></div><section id="process"><h2>Как проходит замер</h2><div class="flow"><b>Запрос</b><i>→</i><b>Ollama</b><i>→</i><b>Замеры</b></div><p class="lead">Отправляем один вопрос в Qwen4 35B и Qwen3 Coder Next. LLM Bench фиксирует время до первого токена, скорость ответа и нагрузку на компьютер.</p></section>
 <section id="stand"><h2>LLM Bench в работе</h2><div class="shots"><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-chat.webp" width="1280" height="850" loading="lazy" alt="Локальный чат и статистика запроса"></button><figcaption>Локальный чат</figcaption><div class="focuses"><button>Ввод вопроса</button><button>Причина завершения</button><button>Нагрузка</button></div></figure><figure><button class="zoom" aria-label="Увеличить снимок"><img src="bench-tasks.webp" width="1280" height="850" loading="lazy" alt="Банк заданий для испытаний"></button><figcaption>Банк заданий для испытаний</figcaption></figure></div><a class="button" href="https://github.com/ccantina54-gif/LLM-Bench/releases/tag/v1.0.0">Сборка Windows · для участников ↗</a></section>
 <section id="defense"><p class="meta">Предзащита / 02 модели</p><h2>Что покажем</h2><p class="lead">Мы установили две модели и собрали приложение для Windows. Покажем, где задать вопрос и как прочитать статистику ответа. Сравнительные тесты ещё впереди.</p><a class="button" href="#stand">К демонстрации ↑</a></section>
@@ -205,7 +213,7 @@ addEventListener('scroll',updateNavigation,{passive:true});
 addEventListener('resize',updateNavigation);
 updateNavigation();
 const descent=document.querySelector('#descent');
-const sphere=document.querySelector('.sink-stage .orb');
+const sphere=document.querySelector('.gallery');
 const hero=document.querySelector('.hero');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const chapters=Array.from(descent.querySelectorAll('section'));
@@ -279,7 +287,7 @@ modal.querySelector('button').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 
 {
- const canvas=sphere.querySelector('canvas'),ctx=canvas.getContext('2d');
+ 
  let scene=0,mix=0;
 const layer=document.createElement('canvas');layer.width=1100;layer.height=550;
 const lc=layer.getContext('2d');
@@ -324,7 +332,7 @@ function visual(t,c,scene){c.translate(550,275);
  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
  const stars=Array.from({length:320},()=>[rand()*1100,rand()*550,rand()*1.7]);
  const disk=document.createElement('canvas');disk.width=1100;disk.height=550;
- let tilt=-1;function paint(tilt){disk.width=1100;const c=disk.getContext('2d');c.translate(550,275);
+ let tilt=.152;function paint(tilt){disk.width=1100;const c=disk.getContext('2d');c.translate(550,275);
  const ellipse=(rx,ry,start,end,color,width)=>{
  c.beginPath();c.ellipse(0,0,rx,ry,0,start,end);c.strokeStyle=color;c.lineWidth=width;c.stroke()};
  const halo=c.createRadialGradient(0,0,105,0,0,228);
@@ -349,24 +357,8 @@ function visual(t,c,scene){c.translate(550,275);
  ellipse(r,r*tilt,0,Math.PI,'#97d922',rand()*2.2);
  }
  }
- let drag=null;let x=0,y=0,tx=0,ty=0,z=1,zoom=1,last=-99,frame,visible=true;
- function draw(t){
- cancelAnimationFrame(frame);
- if(!visible||document.hidden)return;
- if(!reducedMotion.matches)frame=requestAnimationFrame(draw);
- if(t-last<32&&!reducedMotion.matches)return;
- last=t;
- const ease=reducedMotion.matches?1:drag?.62:.22;
- x+=(tx-x)*ease;y+=(ty-y)*ease;z+=(zoom-z)*ease;
- const pitch=Math.round((.152+y)*60)/60;
- if(pitch!==tilt){tilt=pitch;seed=77;paint(tilt)}
- ctx.clearRect(0,0,1100,550);
- const first=Math.floor(mix), alpha=mix-first;
- for(let i=first;i<=Math.ceil(mix);i++){
-   lc.save();renderScene(lc,i,t);lc.restore();
-   ctx.globalAlpha=i===first?1-alpha:alpha;ctx.drawImage(layer,0,0)
- }
- }
+
+ paint(.152); const x=0,y=0,z=1;
  function renderScene(ctx,scene,t){
  ctx.clearRect(0,0,1100,550);
  ctx.fillStyle='#daff9a';
@@ -387,54 +379,23 @@ function visual(t,c,scene){c.translate(550,275);
  }
  ctx.restore()
  }
- function redraw(){draw(performance.now()+40)}
- const limit=Math.PI/18, clamp=v=>Math.min(limit,Math.max(-limit,v));
- canvas.onpointerdown=e=>{
- if(drag||e.button!==0)return;
- canvas.setPointerCapture(e.pointerId);
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:tx,b:ty};
- };
- canvas.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- tx=clamp(drag.a+(e.clientX-drag.x)*limit*3/canvas.clientWidth);
- 
- if(reducedMotion.matches)redraw()
- };
- canvas.onlostpointercapture=()=>{drag=null};
- canvas.onkeydown=e=>{
- if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();
- tx=clamp(tx+(e.key==='ArrowRight'?1:-1)*limit/5);
- redraw()
- };
- stage.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{zoom=i===2?1:Math.max(.7,Math.min(1.33,zoom+(i?.11:-.11)));if(i===2){x%=tau;tx=ty=0}redraw()});
- const journey=hero.parentElement;
- let pin=0,span=1;
- function track(){
- const p=Math.max(0,Math.min(1,(pin-journey.getBoundingClientRect().top)/span));
- const smooth=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
- mix=smooth((p-.08)/.32)+smooth((p-.57)/.32);
- const i=Math.round(mix);
- if(reducedMotion.matches)mix=i;
- if(i===scene)return;
- scene=i;tx=x=0;z=zoom=1;
- document.querySelectorAll('.catalog button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- document.querySelector('#fig').textContent='FIG. 0'+(i+1)+'　 /　 '+['Планета','Горизонт','Потоки'][i];
- document.querySelector('#legend').textContent=['✳　Автономное вращение','✳　Аккреционный диск','✳　Световые нити'][i];
- stage.classList.toggle('glass',i===1);redraw();
- }
- function measure(){
- pin=Math.min(document.querySelector('header').offsetHeight,innerHeight-hero.offsetHeight-6);
- span=journey.offsetHeight-hero.offsetHeight;
- hero.style.setProperty('--pin',pin+'px');track()
- }
- new ResizeObserver(measure).observe(hero);
- addEventListener('resize',measure);addEventListener('scroll',track,{passive:true});measure();
- document.querySelectorAll('.catalog button').forEach((btn,i)=>btn.onclick=()=>{
- scrollTo({top:scrollY+journey.getBoundingClientRect().top-pin+span*i*.49,behavior:reducedMotion.matches?'instant':'smooth'})
+
+ const canvases=[...document.querySelectorAll('.scene canvas')];
+ const views=canvases.map(c=>c.getContext('2d'));
+ let visible=false,frame=0,last=0;
+ function draw(t){
+ if(!visible||document.hidden){frame=0;return}
+ if(!reducedMotion.matches)frame=requestAnimationFrame(draw);
+ if(t-last<48&&!reducedMotion.matches)return;
+ last=t;
+ canvases.forEach((c,i)=>{
+ const v=views[i];v.setTransform(c.width/1100,0,0,c.height/550,0,0);v.globalAlpha=1;v.globalCompositeOperation='source-over';
+ renderScene(v,i,reducedMotion.matches?0:t);
  });
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(stage);
- document.addEventListener('visibilitychange',redraw);reducedMotion.addEventListener('change',redraw);redraw();
-
-
+ }
+ function resume(){if(frame)cancelAnimationFrame(frame);frame=0;if(visible&&!document.hidden)draw(performance.now()+50)}
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()},{rootMargin:'100px'}).observe(document.querySelector('.gallery'));
+ document.addEventListener('visibilitychange',resume);reducedMotion.addEventListener('change',resume);
 }</script></body></html>
+
+
