@@ -183,12 +183,14 @@ body{font:17px/1.6 system-ui,sans-serif}
 #intro video{width:100%;height:100%;object-fit:contain;display:block;background:#030505}
 .intro-actions{position:absolute;z-index:1;right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-left:12px}
 .intro-actions button{background:#10180fee;color:#e3ffa8;border:1px solid #728246;border-radius:8px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer}
+#intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;background:#131c0f;color:#e3ffa8;border:1px solid #728246;border-radius:10px;padding:13px 20px;font:inherit;cursor:pointer}
 html:has(#intro[open]){overflow:hidden}
 </style></head><body>
 <dialog id="intro" aria-label="Вступительный ролик LLM Bench">
-  <video muted playsinline preload="none" aria-label="Вступительный ролик"></video>
+  <video muted playsinline preload="auto" aria-label="Вступительный ролик"></video>
+  <button id="intro-play" type="button" hidden>▶ Смотреть заставку</button>
   <div class="intro-actions">
-    <button id="intro-play" hidden>Воспроизвести</button>
+    
     <button id="intro-sound" aria-pressed="false">Включить звук</button>
     <button id="intro-skip" autofocus>Пропустить →</button>
   </div>
@@ -244,7 +246,10 @@ html:has(#intro[open]){overflow:hidden}
 
   dialog.showModal();
   video.muted = true;
-  video.src = isMobile ? 'intro-mobile-sfx.mp4' : 'intro-desktop-sfx.mp4';
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.poster = isMobile ? 'intro-mobile-cover.jpg' : 'intro-desktop-cover.jpg';
+  video.src = isMobile ? 'intro-mobile-clicks.mp4' : 'intro-desktop-clicks.mp4';
   playVideo();
 })();
 </script>
